@@ -42,6 +42,8 @@ Unknown_CY477-001T0024_1.fq.gz
 Unknown_CY477-001T0024_2.fq.gz
 ```
 
+<img src="/assets/01rawdata.png" width="600px">
+
 MD5值检查*（检查文件是否有损坏）
 
 ```bash
@@ -87,6 +89,8 @@ Cucumber_201809_Chr.fa
 Cucumber_V3_chr_201810.gff3
 ```
 
+<img src="/assets/02genome.png" width="600px">
+
 # 二、linux服务器端数据分析
 
 ## 2.1 基因注释处理、构建index
@@ -101,6 +105,7 @@ gffread Cucumber_V3_chr_201810.gff3 -T -o genes.gtf
 hisat2-build Cucumber_201809_Chr.fa genome
 ```
 
+<img src="/assets/03genome-index.png" width="600px">
 
 ## 2.2 数据质控过滤
 
@@ -114,6 +119,7 @@ do
     trim_galore -j 25 -q 25 --phred33 --length 35 -e 0.1  --output_dir ./ --no_report_file --paired $i ${i%_*}_2.fq.gz 
 done
 ```
+<img src="/assets/03cleandata.png" width="600px">
 
 - fastp指令检查*（如果需要过滤前、过滤后的数据质量信息进行以下步骤）
     
@@ -158,6 +164,7 @@ do
     samtools index ./${sample}.sorted.bam
 done
 ```
+<img src="/assets/04mapping.png" width="600px">
 
 - hisat2比对信息统计
     
@@ -184,7 +191,9 @@ done
     ```
     
     比对信息在`ComparisonResult.txt`文件中，可自行查看
-    
+
+    <img src="/assets/04mapping_result.png" width="600px">
+
     ⚠️ 注意：不同版本的 hisat2 软件统计的结果格式可能有所不同，导致代码报错，需要再想办法解决。
     
 
@@ -201,6 +210,7 @@ cut -f 1,7- counts.txt | grep -v "^#" | tr '\t' ',' > counts.csv
 
 ## 手动修改counts.csv中的样本名称，并排列成对照组在前，实验组在后
 ```
+<img src="/assets/05counts.png" width="600px">
 
 # 三、R语言数据处理
 
@@ -341,8 +351,7 @@ p
 # 6. 保存结果 ------------------------------------------------
 ggsave("PCA.pdf", plot = p, width = 7.5, height = 6)
 ```
-
-image.png
+<img src="/assets/R-PCA.png" width="400px">
 
 ## 3.3 火山图
 
@@ -419,8 +428,7 @@ p
 # 5. 保存结果 ------------------------------------------------
 ggsave("Volcano.pdf", p, width = 8, height = 8)
 ```
-
-image.png
+<img src="/assets/R-Volcano.png" width="400px">
 
 ## 3.4.富集分析
 
