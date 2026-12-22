@@ -288,7 +288,7 @@ c(Total = nrow(res), Significant = nrow(DEG_padj), DEGs = nrow(DEG_logFC),
 
 ## 3.2 PCA绘图
 
-```bash
+```r
 ################################################
 ## PCA - 转录组主成分分析
 ################################################
@@ -367,11 +367,10 @@ ggsave("PCA.pdf", plot = p, width = 7.5, height = 6)
 
 ### Rstudio作图
 
-```bash
+```r
 ################################################
 ## Volcano - 转录组差异表达火山图
 ################################################
-
 # setwd(r"(D:\BIO\01RNAseq\DGT_CGT)")
 
 library(dplyr)
@@ -444,6 +443,8 @@ TBtools → GO & KEGG → Gene Ontology → Go Enrichment
 3.输入差异基因编号
 4.设置输出目录
 
+
+富集分析绘图
 GO&KEGG → Common Tools → Enrichment Bar Plot
 
 输入分析好的GO文件
