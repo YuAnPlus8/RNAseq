@@ -216,15 +216,15 @@ cut -f 1,7- counts.txt | grep -v "^#" | tr '\t' ',' > counts.csv
 
 ## 3.1 DESeq2差异表达分析
 
-将`counts.txt` 文件进行整理，修改好样本名，注意对照组数据在前，处理在后
+将`counts.txt` 文件进行整理，修改好样本名，注意对照组数据在前，实验组数据在后
 
 ```r
 ################################################
 ##  转录组差异表达分析
 ################################################
 
-##设定工作目录
-setwd(r"(D:\BIO\01RNAseq\DGT_CGT)")
+##设定工作目录 
+# setwd(r"(01RNAseq\06DEGs)")
 
 library(DESeq2)
 
@@ -293,7 +293,7 @@ c(Total = nrow(res), Significant = nrow(DEG_padj), DEGs = nrow(DEG_logFC),
 ## PCA - 转录组主成分分析
 ################################################
 
-# setwd(r"(D:\BIO\01RNAseq\DGT_CGT)")
+# setwd(r"(01RNAseq\06DEGs)")
 
 library(DESeq2)
 library(factoextra)
@@ -371,7 +371,7 @@ ggsave("PCA.pdf", plot = p, width = 7.5, height = 6)
 ################################################
 ## Volcano - 转录组差异表达火山图
 ################################################
-# setwd(r"(D:\BIO\01RNAseq\DGT_CGT)")
+# setwd(r"(01RNAseq\06DEGs)")
 
 library(dplyr)
 library(ggplot2)
