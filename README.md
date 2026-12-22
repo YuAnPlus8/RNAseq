@@ -8,7 +8,7 @@ gffread v0.12.9; HISAT2 version 2.2.3; trim_galore 2.2.0 (Oxidized Edition); fas
 samtools Version: 1.9; featureCounts v2.1.1
 
 # R包
-DESeq2 1.50.2; 
+DESeq2 1.50.2; dplyr 2.6.0;  factoextra 2.2.0; ggplot2 4.0.3; ggrastr 1.0.2
 ```
 
 ## 1.2 数据文件目录准备
@@ -16,12 +16,12 @@ DESeq2 1.50.2;
 ```bash
 ###工作目录 01RNAseq/
 
-mkdir -p 01rawdata/log 02ref 03cleandata/log 04mapping 05count
+mkdir -p 01rawdata/log 02ref 03cleandata/log 04mapping 05count 06DEGs
 ```
 
 ## 1.3 测序数据准备
 
-### 测序数据上传至 `01rawdata`
+测序数据上传至 `01rawdata`
 
 ```bash
 ###工作目录 01RNAseq/01rawdata
@@ -44,7 +44,7 @@ Unknown_CY477-001T0024_2.fq.gz
 
 <img src="/assets/01rawdata.png" width="600px">
 
-MD5值检查*（检查文件是否有损坏）
+MD5值检查（检查文件是否有损坏）
 
 ```bash
 md5sum *.gz > md5check261210.txt &
@@ -77,7 +77,7 @@ d8b537420a7f0aa0b363a8e114c93479  Unknown_CY477-001T0023_1.fq.gz
     ```
     
 
-### 参考基因组相关数据上传至`02ref`
+参考基因组相关数据上传至`02ref`
 
 ```bash
 ###工作目录 01RNAseq/02ref
